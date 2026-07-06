@@ -5,3 +5,5 @@ CONTINUE.md
 files/
 skills/
 .DS_Store
+__pycache__/
+*.pyc
