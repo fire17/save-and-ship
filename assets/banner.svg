@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="SAVE AND SHIP — your session's work, immortal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07131a"/>
+      <stop offset="55%" stop-color="#0c2230"/>
+      <stop offset="100%" stop-color="#102a1e"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ee8d0"/>
+      <stop offset="50%" stop-color="#3fc9a5"/>
+      <stop offset="100%" stop-color="#1f9e7e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0%" stop-color="#3fc9a5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3fc9a5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#glow)"/>
+
+  <!-- the three arks: snapshot ⊂ registry ⊂ published -->
+  <g fill="none" opacity="0.75">
+    <rect x="960" y="60" width="220" height="220" rx="26" stroke="url(#teal)" stroke-width="1.6" stroke-dasharray="5 7"/>
+    <rect x="992" y="92" width="156" height="156" rx="20" stroke="#8fd0ff" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <rect x="1024" y="124" width="92" height="92" rx="14" stroke="url(#teal)" stroke-width="1.2"/>
+    <text x="1070" y="176" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#9fe0cc" font-style="italic">session</text>
+    <text x="1070" y="86" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" fill="#7fb8a6">PUBLISHED</text>
+    <text x="1070" y="116" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" fill="#8fd0ff" opacity="0.8">REGISTERED</text>
+    <text x="1070" y="146" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" fill="#9fe0cc">SNAPSHOT</text>
+  </g>
+
+  <text x="72" y="112" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="10" fill="#8fb8ad">CONTEXT DIES.  WORK SHOULDN'T.</text>
+  <text x="70" y="178" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="bold" fill="url(#teal)">SAVE &amp; SHIP</text>
+  <text x="72" y="224" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-style="italic" fill="#c6e6db">snapshot the session · register it · publish it — one move</text>
+
+  <g font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#93bfae">
+    <text x="72" y="284">VERBATIM TRANSCRIPTS&#160;&#160;·&#160;&#160;DELTA-GATED SHIPS&#160;&#160;·&#160;&#160;ENDS WITH THE LINKS, BY LAW</text>
+  </g>
+  <rect x="72" y="248" width="560" height="2" fill="url(#teal)" opacity="0.6"/>
+</svg>
