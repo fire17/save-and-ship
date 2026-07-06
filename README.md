@@ -6,13 +6,13 @@
 [![Release](https://img.shields.io/github/v/release/fire17/save-and-ship?color=3fc9a5&label=release)](https://github.com/fire17/save-and-ship/releases)
 [![Transcripts](https://img.shields.io/badge/transcripts-verbatim%20%2B%20cmp--verified-3fc9a5)](#-safety-design)
 [![Ships](https://img.shields.io/badge/ships-delta--gated%2C%20never%20for%20nothing-8fd0ff)](#-the-six-phases)
-[![Ends with](https://img.shields.io/badge/every%20report%20ends%20with-the%20repo%20links-e8b84a)](#-the-laws-it-ends-on)
+[![Ends with](https://img.shields.io/badge/every%20report%20ends%20with-the%20repo%20links-e8b84a)](#%EF%B8%8F-the-laws-it-ends-on)
 [![License](https://img.shields.io/github/license/fire17/save-and-ship?color=blue)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/fire17/save-and-ship?style=social)](https://github.com/fire17/save-and-ship/stargazers)
 
 ### *Context dies. Work shouldn't.*
 
-**[⚡ Install](#-install-30-seconds)** · **[🔁 The six phases](#-the-six-phases)** · **[⚖️ The laws it ends on](#-the-laws-it-ends-on)** · **[🧪 Provenance](#-provenance--the-skill-that-ships-itself)**
+**[⚡ Install](#-install-30-seconds)** · **[🔁 The six phases](#-the-six-phases)** · **[⚖️ The laws it ends on](#%EF%B8%8F-the-laws-it-ends-on)** · **[🧪 Provenance](#-provenance--the-skill-that-ships-itself)**
 
 </div>
 
