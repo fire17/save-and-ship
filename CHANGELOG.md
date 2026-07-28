@@ -4,8 +4,8 @@
 
 A **minor** bump, not a patch: the ripple law adds a mandatory gate to the workflow's
 contract, so a run that satisfied v1.0.x can now be incomplete. (Tagged `v1.0.2` first
-and corrected minutes later — same content, honest number. Both tags point at this
-release's tree; `v1.1.0` is the one to use.)
+and corrected minutes later: identical `SKILL.md`, `scripts/`, and `README.md` — only
+this file differs between the two tags. `v1.1.0` is the one to use.)
 
 The published copy had drifted behind the live skill — found by running `/sas` on
 itself, which is precisely the failure the shipped playbook now forbids:
