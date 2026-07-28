@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.0.2 — 2026-07-28
+
+The published copy had drifted behind the live skill — found by running `/sas` on
+itself, which is precisely the failure the shipped playbook now forbids:
+
+- Phase 5 gains the **`.project` marker (ripple gate)** and the **ripple law**:
+  when anything shipped-before changes, every affected reference is updated in the
+  same pass and the republish wave of all affected published projects is staged
+  behind one batched confirmation.
+- New anti-pattern: finishing a run that changed something shipped-before without
+  the ripple check — a missing check is an unfinished run.
+- README: Phase 5 row, the laws section (two → **three**), the safety table and the
+  provenance note updated to match the shipped behavior.
+
+These sections were written into the live skill on 2026-07-06, three hours after
+v1.0.1 released, and never republished — a 22-day drift.
+
 ## v1.0.1 — 2026-07-06
 
 Two catches by its own gates, released:

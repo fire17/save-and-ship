@@ -62,7 +62,7 @@ Then in Claude Code: **`/sas`** (or `/save_and_ship`) — or just say *"save thi
 | **2 — Harvest** | every file Written/Edited + skills created, plus judgment for what tooling can't see | copy, **never move**; secrets never copied |
 | **3 — Snapshot** | `conversation/` + `files/` + `skills/` + `CONTINUE.md` + a sha256 manifest | transcripts are **SACRED verbatim**, `cmp`-verified, point-in-time |
 | **4 — Register** | project entry in the machine's creations registry (three surfaces, atomically) | quiescence-checked, validator-bracketed; *self-gates on the registry existing* |
-| **5 — Ship** | **delta gate**, then chain into [`/shipit`](https://github.com/fire17/shipit) + the [`/awesome-readme`](https://github.com/fire17/awesome-readme) gate | never ships for nothing; asks before new outward surfaces |
+| **5 — Ship** | **delta gate**, then chain into [`/shipit`](https://github.com/fire17/shipit) + the [`/awesome-readme`](https://github.com/fire17/awesome-readme) gate, then the **ripple check** | never ships for nothing; asks before new outward surfaces; published work never left stale |
 
 <details>
 <summary><b>🗃 What a snapshot looks like on disk</b></summary>
@@ -84,10 +84,11 @@ Then in Claude Code: **`/sas`** (or `/save_and_ship`) — or just say *"save thi
 
 ## ⚖️ The laws it ends on
 
-Two hard laws close every run — both hardened 2026-07-06 after real failures:
+Three hard laws close every run — each hardened after a real failure:
 
 1. **The README gate.** If the run touched a public repo, [`/awesome-readme`](https://github.com/fire17/awesome-readme)'s 13-element checklist + live verification battery run before true completion (banner serves, badges resolve, anchors matched against GitHub's *rendered* ids, every number observed). Skips must be recorded with a reason.
-2. **Close with the links — zero exceptions.** The report **ends** with a repo-link block: every repo **created** and every repo **updated** by the run, labeled, a table when multiple, *nothing after it*. This law exists because a run once ended without the link and the human had to ask "where is it?" — never again.
+2. **The ripple law.** Anything shipped once carries a `.project` marker, so every later change to it — or to anything a published project references — must update every affected reference (vault copies, aliases, snapshots, registry entries) *in the same pass* and stage the republish wave of all affected published projects behind **one** batched confirmation. Nobody should ever have to ask "did you update the places that depend on this?"
+3. **Close with the links — zero exceptions.** The report **ends** with a repo-link block: every repo **created** and every repo **updated** by the run, labeled, a table when multiple, *nothing after it*. This law exists because a run once ended without the link and the human had to ask "where is it?" — never again.
 
 ---
 
@@ -101,6 +102,7 @@ Two hard laws close every run — both hardened 2026-07-06 after real failures:
 | Secrets (`.env`, keys, tokens) | never copied — original paths listed in CONTINUE.md instead |
 | Shared registry surfaces | quiescence-checked (≥3 min), re-read fresh, validator-bracketed |
 | Snapshot hand-edits | never clobbered on re-runs — conflicts saved as `<file>.new-<date>` |
+| Work published before | `.project` marker + ripple check — dependents are found and staged, never silently left stale |
 | Existing install | backed up to timestamped `.bak`; undo printed at the side-effect moment |
 | Uninstall | `rm -rf ~/.claude/skills/save_and_ship ~/.claude/skills/sas` |
 
@@ -108,7 +110,7 @@ Two hard laws close every run — both hardened 2026-07-06 after real failures:
 
 ## 🧪 Provenance — the skill that ships itself
 
-Born 2026-07-06 in a Claude Code workspace where multiple AI sessions build and publish in parallel. Written by **Claude Fable 5**, dogfooded the same day on the sessions that produced [fable-a-fable](https://github.com/fire17/fable-a-fable) and [fable-masterclass](https://github.com/fire17/fable-masterclass) — and **this very repo is its own output**: the skill you're reading was snapshotted, registered, and published by running `/sas` on itself, laws and gates included. Its playbook encodes only failures that actually happened: the newest-file transcript cross-map, the source==dest hash that fails by design on live transcripts, the run that ended without printing its repo link.
+Born 2026-07-06 in a Claude Code workspace where multiple AI sessions build and publish in parallel. Written by **Claude Fable 5**, dogfooded the same day on the sessions that produced [fable-a-fable](https://github.com/fire17/fable-a-fable) and [fable-masterclass](https://github.com/fire17/fable-masterclass) — and **this very repo is its own output**: the skill you're reading was snapshotted, registered, and published by running `/sas` on itself, laws and gates included. Its playbook encodes only failures that actually happened: the newest-file transcript cross-map, the source==dest hash that fails by design on live transcripts, the run that ended without printing its repo link, and — caught by running `/sas` on itself again weeks later — a skill whose own published copy had drifted behind the live one, which is exactly what the ripple law now prevents.
 
 Sibling tools: [`shipit`](https://github.com/fire17/shipit) (the release pipeline it chains into) · [`awesome-readme`](https://github.com/fire17/awesome-readme) (the README gate) · [`the Fable Masterclass`](https://github.com/fire17/fable-masterclass) (the 16 laws this workflow practices).
 

@@ -124,6 +124,20 @@ before anything else.
   verification battery (banner content-type, badge URLs, anchors vs GitHub's rendered
   ids, links, observed numbers, CI green). Add it to the run's todo list at start; skip
   ONLY when no public repo surface was touched, and record that reason in the report.
+- **The .project marker (ripple gate)** — a first ship CREATES `<project>/.project/`
+  (DIR form with a `status` file inside — default for anything pushed to GitHub, so
+  richer state stores naturally as sibling files; a plain `.project` file is fine for
+  local-only work), and every later ship refreshes `last_shipped`/`version`. Its
+  presence means "published before → changes here always ripple". Spec:
+  `~/.claude/skills/ripple/references/project-file.md`; tool:
+  `python3 ~/.claude/skills/ripple/scripts/ripple_graph.py ensure-project <slug>`.
+- **The ripple law (/ripple, alias /rpl) — default-on, runs BEFORE the report.** Run
+  `python3 ~/.claude/skills/ripple/scripts/ripple_graph.py check <changed paths>`.
+  When anything this run changed was shipped before (or is referenced by a published
+  project), update every affected reference (vault copies, aliases, snapshots,
+  doc-mentions, registry entries) in the same pass and STAGE the republish wave of all
+  affected published projects — ONE batched confirmation covers the whole wave. The
+  user must never have to remind us to update references and republish related projects.
 - Record the outcome in the manifest (`last_shipped`, version) and the registry entry.
 
 ## Phase 6 — Verify & report honestly
@@ -160,3 +174,6 @@ themselves, never assuming shipit's print was seen.
   are the mandatory last content of every run's report.
 - Touching a public repo surface without the /awesome-readme gate — or skipping it
   silently instead of recording why it didn't apply.
+- Finishing a run that changed something shipped-before WITHOUT the ripple check —
+  stale references and outdated published dependents are exactly what the ripple law
+  (/ripple + .project markers) exists to prevent; a missing check is an unfinished run.
