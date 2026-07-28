@@ -1,0 +1,35 @@
+{
+  "generated": "2026-07-28",
+  "why": "save_and_ship's gates call these skills; a clone must bring them or every gate degrades to 'not installed here'.",
+  "canonical": {
+    "shipit": "https://github.com/fire17/shipit",
+    "awesome-readme": "https://github.com/fire17/awesome-readme",
+    "ripple": "unpublished \u2014 this bundle is currently its only distribution"
+  },
+  "files": {
+    "bundled-skills/awesome-readme/SKILL.md": {
+      "sha256": "b913329fd9d046b88557c1dbd2f673b2ca62084856ee3e32205572355040ac76",
+      "bytes": 12187
+    },
+    "bundled-skills/ripple/SKILL.md": {
+      "sha256": "415ee00f4634872d81c2ffbc66b4258af32a7a2012a84ff39bf023ec8af1658a",
+      "bytes": 8200
+    },
+    "bundled-skills/ripple/references/project-file.md": {
+      "sha256": "f3cd77df1801cce49acade540cd6adf2243e88559289f2bf4c68e1d4fa3cf173",
+      "bytes": 3291
+    },
+    "bundled-skills/ripple/scripts/ripple_graph.py": {
+      "sha256": "06132cccadd03f9059c76f4ca87b59b92f55afe1c283a193149d04f55d60281d",
+      "bytes": 21610
+    },
+    "bundled-skills/shipit/SKILL.md": {
+      "sha256": "66c03dacc1c78a3bf9406b3cffca3cd2ec3bf74f8600a5b10132728f67e4f5fe",
+      "bytes": 15316
+    },
+    "bundled-skills/shipit/references/github-pages-playbook.md": {
+      "sha256": "76f148395b2cce1e07b86d9edf4480b4a194a01c41d2667d07db06f52ccfec1a",
+      "bytes": 7194
+    }
+  }
+}

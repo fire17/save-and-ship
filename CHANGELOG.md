@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.2.0 — 2026-07-28
+
+**A clone now works out of the box on a new machine.** Reported from a real second
+machine: every Phase-5 gate came back *"those skills are not installed here"*, so the run
+silently did less than the playbook promises.
+
+- `install.sh` installs the whole family — `save_and_ship` (`/sas`), `shipit` (`/sota`),
+  `awesome-readme` (`/awr`), `ripple` (`/rpl`) — with their references and scripts.
+  `SAS_CORE_ONLY=1` restores the old core-only behaviour.
+- Bundled dependency skills live in `skills/`, with `skills/BUNDLED.json` recording each
+  file's sha256 and its canonical upstream so drift is detectable.
+- Never clobbers: an identical install is reported `already current` and touched not at
+  all; a directory holding a different skill of the same name is refused. Re-running is
+  now genuinely idempotent — previously the core skill rewrote itself and left a
+  `.bak-<ts>` directory behind on every single run.
+- `SKILL.md` gains a **Portability** section: on a machine without `~/Creations` the
+  registry and vault phases are *not applicable* (a correct outcome to record, not a
+  failure), while snapshot and ship still apply in full — and a gate whose skill is
+  missing must be reported as not run, never as passed.
+
+Verified on a simulated fresh machine (empty skills dir): 8/8 skills+aliases installed,
+every path `SKILL.md` references resolves, `harvest.py` and `ripple_graph.py` both
+execute, and a second run creates zero backup directories.
+
 ## v1.1.0 — 2026-07-28
 
 A **minor** bump, not a patch: the ripple law adds a mandatory gate to the workflow's

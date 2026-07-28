@@ -49,6 +49,28 @@ flowchart LR
 curl -fsSL https://raw.githubusercontent.com/fire17/save-and-ship/main/install.sh | sh
 ```
 
+That installs **four skills and four aliases**, because `/sas`'s own gates call three of
+them — install only the first and every gate downgrades to *"not installed here"*:
+
+| skill | alias | what it does for a `/sas` run |
+|---|---|---|
+| `save_and_ship` | `/sas` | the snapshot + delta-gated ship itself |
+| `shipit` | `/sota` | Phase 5's release gates (repo, install-from-channel, CI) |
+| `awesome-readme` | `/awr` | the README battery run before any public push |
+| `ripple` | `/rpl` | the `.project` marker and the republish-wave check |
+
+Already have a newer copy of one of them? It is left untouched (`already current`), and a
+directory holding a *different* skill of the same name is never overwritten. Re-running is
+idempotent — it writes nothing and creates no backups when everything matches.
+Want just the core skill: `SAS_CORE_ONLY=1 sh install.sh`.
+
+Start a **new** Claude Code session afterwards so the skills are picked up.
+
+> The registry phases (Creations entry, three-surface sync, vault sync) only apply on a
+> machine that has `~/Creations`. Elsewhere `/sas` records them as not applicable and still
+> does the snapshot and ship halves — see *Portability* in `SKILL.md`.
+
+
 Then in Claude Code: **`/sas`** (or `/save_and_ship`) — or just say *"save this session"* or *"snapshot and ship our work."* Re-runs sync deltas and propose an update-publish; they never re-ship an unchanged project.
 
 ---
@@ -104,7 +126,8 @@ Three hard laws close every run — each hardened after a real failure:
 | Snapshot hand-edits | never clobbered on re-runs — conflicts saved as `<file>.new-<date>` |
 | Work published before | `.project` marker + ripple check — dependents are found and staged, never silently left stale |
 | Existing install | backed up to timestamped `.bak`; undo printed at the side-effect moment |
-| Uninstall | `rm -rf ~/.claude/skills/save_and_ship ~/.claude/skills/sas` |
+| Uninstall | `rm -rf ~/.claude/skills/{save_and_ship,sas}` (add `{shipit,sota,awesome-readme,awr,ripple,rpl}` to remove the family) |
+| Bundled copies | `bundled-skills/` carries the dependency skills with sha256 provenance in `bundled-skills/BUNDLED.json`; canonical sources are linked there |
 
 ---
 
